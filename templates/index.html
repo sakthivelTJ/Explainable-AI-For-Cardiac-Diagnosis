@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediAI Pro - Cardiac Diagnostic System</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #16a085 100%);
+            color: #2c3e50;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, #27ae60 0%, #2ecc71 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .logo-icon i {
+            font-size: 1.3rem;
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 2px;
+        }
+        
+        .logo-text p {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-header {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .card-header i {
+            font-size: 1.5rem;
+        }
+        
+        .card-header h2 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+        
+        .card-body {
+            padding: 35px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .form-section {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 16px;
+            padding: 25px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .form-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #16a085 0%, #1abc9c 100%);
+            border-radius: 16px 16px 0 0;
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .section-title i {
+            color: #16a085;
+            font-size: 1.2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #34495e;
+            font-size: 14px;
+        }
+        
+        .form-group label i {
+            color: #16a085;
+            font-size: 12px;
+            width: 14px;
+        }
+        
+        .form-control {
+            padding: 14px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+            font-family: inherit;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: #16a085;
+            box-shadow: 0 0 0 4px rgba(22, 160, 133, 0.1);
+            transform: translateY(-1px);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #16a085 0%, #1abc9c 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(22, 160, 133, 0.4);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            margin-top: 25px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+        
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #ecf0f1;
+            border-top: 4px solid #16a085;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 25px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .results-panel {
+            margin-top: 35px;
+        }
+        
+        .patient-header {
+            background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+            color: white;
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .patient-info h2 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        
+        .patient-meta {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        .btn-secondary {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            background: #229954;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(39, 174, 96, 0.3);
+        }
+        
+        .diagnosis-result {
+            padding: 50px;
+            text-align: center;
+            color: white;
+        }
+        
+        .result-positive {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .result-negative {
+            background: linear-gradient(135deg, #27ae60 0%, #229954 100%);
+        }
+        
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .result-text {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .result-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 35px 0;
+        }
+        
+        .metric-card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #16a085, #e74c3c, #27ae60);
+        }
+        
+        .metric-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .metric-icon {
+            font-size: 3rem;
+            margin-bottom: 18px;
+        }
+        
+        .metric-title {
+            color: #2c3e50;
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .metric-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+        
+        .procedures-section {
+            background: white;
+            padding: 35px;
+            border-radius: 18px;
+            margin-top: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border: 1px solid #e9ecef;
+        }
+        
+        .procedures-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .procedures-header i {
+            font-size: 1.6rem;
+            color: #16a085;
+        }
+        
+        .procedures-list {
+            list-style: none;
+        }
+        
+        .procedures-list li {
+            padding: 18px 0;
+            border-bottom: 1px solid #ecf0f1;
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+            transition: all 0.3s ease;
+        }
+        
+        .procedures-list li:hover {
+            background: #f8f9fa;
+            padding-left: 10px;
+            border-radius: 8px;
+        }
+        
+        .procedures-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .procedures-list i {
+            color: #16a085;
+            margin-top: 4px;
+            font-size: 14px;
+        }
+        
+        .procedure-text {
+            flex: 1;
+            line-height: 1.6;
+            font-size: 15px;
+        }
+        
+        .footer-info {
+            background: #ecf0f1;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 25px;
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .metrics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .patient-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .action-buttons {
+                justify-content: center;
+            }
+            
+            .result-text {
+                font-size: 2rem;
+            }
+            
+            .result-icon {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .header, .btn-secondary, .footer-info {
+                display: none !important;
+            }
+            
+            .card {
+                box-shadow: none !important;
+                border: 1px solid #ccc !important;
+            }
+            
+            .diagnosis-result {
+                background: #f8f9fa !important;
+                color: black !important;
+                border: 2px solid #333 !important;
+            }
+            
+            .metric-card {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+            
+            .procedures-section {
+                border: 1px solid #ccc !important;
+                box-shadow: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>MediAI Pro</h1>
+                    <p>Advanced Cardiac Diagnostic System</p>
+                </div>
+            </div>
+            <div style="font-size: 14px; color: #7f8c8d;">
+                <i class="fas fa-clock"></i>
+                <span id="currentTime"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card">
+            <div class="card-header">
+                <i class="fas fa-user-injured"></i>
+                <h2>Patient Assessment Form</h2>
+            </div>
+            <div class="card-body">
+                <form id="patientForm">
+                    <div class="form-grid">
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fas fa-id-card"></i>
+                                <span>Patient Information</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-user"></i> Full Name</label>
+                                    <input type="text" name="patient_name" class="form-control" placeholder="Enter patient name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-id-badge"></i> Patient ID</label>
+                                    <input type="text" name="patient_id" class="form-control" placeholder="MRN or Patient ID" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-calendar"></i> Age</label>
+                                    <input type="number" name="age" class="form-control" min="20" max="100" value="55" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-venus-mars"></i> Sex</label>
+                                    <select name="sex" class="form-control" required>
+                                        <option value="1">Male</option>
+                                        <option value="0">Female</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-ruler-vertical"></i> Height (cm)</label>
+                                    <input type="number" name="height" class="form-control" min="100" max="250" value="170" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-weight"></i> Weight (kg)</label>
+                                    <input type="number" name="weight" class="form-control" min="30" max="200" value="70" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fas fa-heart"></i>
+                                <span>Cardiac Symptoms</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-heart"></i> Chest Pain Type</label>
+                                    <select name="cp" class="form-control" required>
+                                        <option value="0">No chest pain</option>
+                                        <option value="1">Atypical angina</option>
+                                        <option value="2">Non-anginal pain</option>
+                                        <option value="3">Typical angina</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-running"></i> Exercise Angina</label>
+                                    <select name="exang" class="form-control" required>
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-chart-line"></i> ST Depression</label>
+                                    <input type="number" name="oldpeak" class="form-control" min="0" max="6" step="0.1" value="1.0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-heartbeat"></i> Max Heart Rate</label>
+                                    <input type="number" name="thalach" class="form-control" min="80" max="220" value="150" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fas fa-heartbeat"></i>
+                                <span>Diagnostic Tests</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-wave-square"></i> ECG</label>
+                                    <select name="restecg" class="form-control" required>
+                                        <option value="0">Normal</option>
+                                        <option value="1">ST-T abnormality</option>
+                                        <option value="2">LV hypertrophy</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-chart-line"></i> ST Slope</label>
+                                    <select name="slope" class="form-control" required>
+                                        <option value="0">Downsloping</option>
+                                        <option value="1">Flat</option>
+                                        <option value="2">Upsloping</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-search"></i> Major Vessels</label>
+                                    <select name="ca" class="form-control" required>
+                                        <option value="0">0 vessels</option>
+                                        <option value="1">1 vessel</option>
+                                        <option value="2">2 vessels</option>
+                                        <option value="3">3 vessels</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-microscope"></i> Thalassemia</label>
+                                    <select name="thal" class="form-control" required>
+                                        <option value="0">Normal</option>
+                                        <option value="1">Fixed defect</option>
+                                        <option value="2">Reversible defect</option>
+                                        <option value="3">Severe defect</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <div class="section-title">
+                                <i class="fas fa-history"></i>
+                                <span>Medical History</span>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label><i class="fas fa-dna"></i> Family History</label>
+                                    <select name="family_history" class="form-control" required>
+                                        <option value="0">No</option>
+                                        <option value="1">Yes</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label><i class="fas fa-smoking"></i> Smoking</label>
+                                    <select name="smoking" class="form-control" required>
+                                        <option value="0">Non-smoker</option>
+                                        <option value="1">Smoker</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="fas fa-pills"></i> Diabetes</label>
+                                <select name="diabetes" class="form-control" required>
+                                    <option value="0">No</option>
+                                    <option value="1">Yes</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-brain"></i>
+                        Generate AI Diagnosis
+                    </button>
+                </form>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <h3>AI Analysis in Progress</h3>
+                    <p>Processing comprehensive cardiac risk assessment...</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="results" style="display: none;"></div>
+    </div>
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('currentTime').textContent = now.toLocaleTimeString();
+        }
+        updateTime();
+        setInterval(updateTime, 1000);
+
+        document.getElementById('patientForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('loading').scrollIntoView({ behavior: 'smooth' });
+            
+            const formData = new FormData(this);
+            
+            try {
+                await new Promise(resolve => setTimeout(resolve, 2500));
+                
+                const response = await fetch('/predict', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                document.getElementById('loading').style.display = 'none';
+                
+                if (result.error) {
+                    alert('Error: ' + result.error);
+                    return;
+                }
+                
+                const resultsDiv = document.getElementById('results');
+                const isPositive = result.prediction === 'Heart Disease';
+                const riskPercentage = (result.probability.disease * 100).toFixed(1);
+                
+                resultsDiv.innerHTML = `
+                    <div class="card results-panel">
+                        <div class="patient-header">
+                            <div class="patient-info">
+                                <h2><i class="fas fa-user-injured"></i> ${result.patient_name || 'Unknown Patient'}</h2>
+                                <div class="patient-meta">
+                                    Patient ID: ${result.patient_id || 'N/A'} | 
+                                    Date: ${new Date().toLocaleDateString()} | 
+                                    Time: ${new Date().toLocaleTimeString()}
+                                </div>
+                            </div>
+                            <div class="action-buttons">
+                                <button class="btn-secondary" onclick="window.print()">
+                                    <i class="fas fa-print"></i> Print Report
+                                </button>
+                                <button class="btn-secondary" onclick="downloadPDF()">
+                                    <i class="fas fa-download"></i> Download PDF
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="diagnosis-result ${isPositive ? 'result-positive' : 'result-negative'}">
+                            <div class="result-icon">
+                                <i class="fas ${isPositive ? 'fa-exclamation-triangle' : 'fa-check-circle'}"></i>
+                            </div>
+                            <div class="result-text">${result.prediction || 'Unknown'}</div>
+                            <div class="result-subtitle">
+                                Risk Probability: ${riskPercentage}%
+                            </div>
+                        </div>
+                        
+                        <div class="metrics-grid">
+                            <div class="metric-card">
+                                <div class="metric-icon" style="color: #e74c3c;">
+                                    <i class="fas fa-heartbeat"></i>
+                                </div>
+                                <div class="metric-title">Heart Attack Risk</div>
+                                <div class="metric-value" style="color: #e74c3c;">${result.heart_attack_risk || 'Unknown'}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon" style="color: #f39c12;">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </div>
+                                <div class="metric-title">Attack Possibility</div>
+                                <div class="metric-value" style="color: #f39c12;">${result.heart_attack_possibility || 'Not assessed'}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon" style="color: #9b59b6;">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="metric-title">Surgery Assessment</div>
+                                <div class="metric-value" style="color: #9b59b6;">${result.surgery_needed || 'Not determined'}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon" style="color: #3498db;">
+                                    <i class="fas fa-procedures"></i>
+                                </div>
+                                <div class="metric-title">Treatment Type</div>
+                                <div class="metric-value" style="color: #3498db;">${result.surgery_type || 'Not specified'}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon" style="color: #27ae60;">
+                                    <i class="fas fa-chart-line"></i>
+                                </div>
+                                <div class="metric-title">Severity Level</div>
+                                <div class="metric-value" style="color: #27ae60;">${result.severity_level || 'Unknown'}</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-icon" style="color: #16a085;">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="metric-title">Prognosis</div>
+                                <div class="metric-value" style="color: #16a085;">${result.prognosis || 'Not assessed'}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="procedures-section">
+                            <div class="procedures-header">
+                                <i class="fas fa-clipboard-list"></i>
+                                <h3>Recommended Medical Procedures</h3>
+                            </div>
+                            <ul class="procedures-list">
+                                ${result.surgery_details && result.surgery_details.length > 0 ? result.surgery_details.map(detail => `
+                                    <li>
+                                        <i class="fas fa-chevron-right"></i>
+                                        <div class="procedure-text">${detail}</div>
+                                    </li>
+                                `).join('') : '<li><i class="fas fa-info-circle"></i><div class="procedure-text">No specific procedures recommended</div></li>'}
+                            </ul>
+                        </div>
+                        
+                        <div class="procedures-section">
+                            <div class="procedures-header">
+                                <i class="fas fa-utensils"></i>
+                                <h3>Dietary Recommendations</h3>
+                            </div>
+                            <ul class="procedures-list">
+                                ${result.dietary_recommendations && result.dietary_recommendations.length > 0 ? result.dietary_recommendations.map(diet => `
+                                    <li>
+                                        <i class="fas fa-apple-alt" style="color: #e67e22;"></i>
+                                        <div class="procedure-text">${diet}</div>
+                                    </li>
+                                `).join('') : '<li><i class="fas fa-info-circle"></i><div class="procedure-text">Standard dietary guidelines</div></li>'}
+                            </ul>
+                        </div>
+                        
+                        <div class="procedures-section">
+                            <div class="procedures-header">
+                                <i class="fas fa-running"></i>
+                                <h3>Physical Activity Guidelines</h3>
+                            </div>
+                            <ul class="procedures-list">
+                                ${result.activity_recommendations && result.activity_recommendations.length > 0 ? result.activity_recommendations.map(activity => `
+                                    <li>
+                                        <i class="fas fa-dumbbell" style="color: #3498db;"></i>
+                                        <div class="procedure-text">${activity}</div>
+                                    </li>
+                                `).join('') : '<li><i class="fas fa-info-circle"></i><div class="procedure-text">Standard activity guidelines</div></li>'}
+                            </ul>
+                        </div>
+                        
+                        <div class="procedures-section">
+                            <div class="procedures-header">
+                                <i class="fas fa-heart"></i>
+                                <h3>Lifestyle Controls</h3>
+                            </div>
+                            <ul class="procedures-list">
+                                ${result.lifestyle_controls && result.lifestyle_controls.length > 0 ? result.lifestyle_controls.map(control => `
+                                    <li>
+                                        <i class="fas fa-shield-alt" style="color: #9b59b6;"></i>
+                                        <div class="procedure-text">${control}</div>
+                                    </li>
+                                `).join('') : '<li><i class="fas fa-info-circle"></i><div class="procedure-text">Standard lifestyle guidelines</div></li>'}
+                            </ul>
+                        </div>
+                        
+                        <div class="footer-info">
+                            <p>
+                                <i class="fas fa-shield-alt"></i> 
+                                Report generated by MediAI Pro | 
+                                ${new Date().toLocaleString()} | 
+                                This AI-generated report requires physician review
+                            </p>
+                        </div>
+                        
+                        <!-- Separate Disease Predictions -->
+                        <div class="procedures-section">
+                            <div class="procedures-header">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <h3>Blood Pressure Prediction</h3>
+                            </div>
+                            <div class="metrics-grid" style="margin: 20px 0;">
+                                <div class="metric-card">
+                                    <div class="metric-icon" style="color: #e74c3c;">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <div class="metric-title">Predicted BP</div>
+                                    <div class="metric-value" style="color: #e74c3c;">${result.bp_prediction.predicted_bp} mmHg</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon" style="color: #f39c12;">
+                                        <i class="fas fa-exclamation-triangle"></i>
+                                    </div>
+                                    <div class="metric-title">BP Category</div>
+                                    <div class="metric-value" style="color: #f39c12;">${result.bp_prediction.category}</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon" style="color: #9b59b6;">
+                                        <i class="fas fa-shield-alt"></i>
+                                    </div>
+                                    <div class="metric-title">BP Risk Level</div>
+                                    <div class="metric-value" style="color: #9b59b6;">${result.bp_prediction.risk}</div>
+                                </div>
+                            </div>
+                            <p><strong>Recommendation:</strong> ${result.bp_prediction.recommendation}</p>
+                        </div>
+                        
+                        <div class="procedures-section">
+                            <div class="procedures-header">
+                                <i class="fas fa-tint"></i>
+                                <h3>Blood Sugar Prediction</h3>
+                            </div>
+                            <div class="metrics-grid" style="margin: 20px 0;">
+                                <div class="metric-card">
+                                    <div class="metric-icon" style="color: #8e44ad;">
+                                        <i class="fas fa-tint"></i>
+                                    </div>
+                                    <div class="metric-title">Predicted Sugar</div>
+                                    <div class="metric-value" style="color: #8e44ad;">${result.sugar_prediction.predicted_sugar} mg/dL</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon" style="color: #e67e22;">
+                                        <i class="fas fa-chart-line"></i>
+                                    </div>
+                                    <div class="metric-title">Sugar Category</div>
+                                    <div class="metric-value" style="color: #e67e22;">${result.sugar_prediction.category}</div>
+                                </div>
+                                <div class="metric-card">
+                                    <div class="metric-icon" style="color: #27ae60;">
+                                        <i class="fas fa-heartbeat"></i>
+                                    </div>
+                                    <div class="metric-title">HbA1c Estimate</div>
+                                    <div class="metric-value" style="color: #27ae60;">${result.sugar_prediction.estimated_hba1c}%</div>
+                                </div>
+                            </div>
+                            <p><strong>Recommendation:</strong> ${result.sugar_prediction.recommendation}</p>
+                        </div>
+                    </div>
+                `;
+                
+                resultsDiv.style.display = 'block';
+                resultsDiv.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                document.getElementById('loading').style.display = 'none';
+                alert('System Error: ' + error.message);
+            }
+        });
+        
+        function downloadPDF() {
+            alert('PDF download functionality would be implemented with a PDF generation library');
+        }
+    </script>
+</body>
+</html>
