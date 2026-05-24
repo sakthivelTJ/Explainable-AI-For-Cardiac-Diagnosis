@@ -8,7 +8,6 @@ app = Flask(__name__)
 model = None
 bp_model = None
 sugar_model = None
-
 def init_model():
     global model, bp_model, sugar_model
     model = ExplainableHeartDiseaseModel()
